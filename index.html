@@ -40,13 +40,6 @@
     font-size:clamp(13.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.32;
     margin:0;flex:1 1 auto;min-width:0;word-break:keep-all;
   }
-  .pill{
-    flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;
-    background:var(--accent);color:#fff;border:1px solid var(--accent);
-    font-family:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;
-  }
-  .pill:active{background:var(--accent-dark)}
-  .pill[aria-pressed="true"]{background:var(--accent-dark);box-shadow:inset 0 0 0 2px #8fdcc0}
 
   /* ---------- 카드 ---------- */
   .card{
@@ -57,11 +50,11 @@
 
   /* ---------- 이름 입력 · 조회 ---------- */
   .find{display:flex;gap:8px;align-items:stretch}
-  input[type=text],textarea{
+  input[type=text]{
     width:100%;padding:11px 12px;border:1px solid #c5cdd9;border-radius:10px;
     font-family:inherit;font-size:16px;color:var(--text);background:#fff;appearance:none;
   }
-  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+  input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
   .find input[type=text]{flex:1 1 auto;min-width:0}
   .go{
     flex:0 0 auto;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;
@@ -73,12 +66,28 @@
   /* ---------- 응답 ---------- */
   .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
   .who .name{font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .statline{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:var(--sub);flex-wrap:wrap}
-  .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
-  .badge.참석{background:var(--green-bg);color:var(--green)}
-  .badge.불참{background:var(--red-bg);color:var(--red)}
-  .badge.미응답{background:var(--gray-bg);color:var(--gray)}
-  .mod{font-size:12.5px;color:var(--sub);margin:7px 0 0;min-height:17px}
+  /* 현재 응답 강조 박스 */
+  .statline{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:11px 0 0;padding:12px 14px;border-radius:13px;
+    border:1.5px solid #c5cdd9;background:var(--gray-bg);
+  }
+  .statline .statlabel{
+    font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--text);
+    white-space:nowrap;line-height:1.2;
+  }
+  .badge{
+    display:inline-block;min-width:96px;padding:8px 18px;border-radius:11px;
+    font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.1;
+    text-align:center;white-space:nowrap;color:#fff;border:1px solid transparent;
+  }
+  .statline.참석{background:var(--green-bg);border-color:#7cc79a}
+  .statline.불참{background:var(--red-bg);border-color:#e8a19b}
+  .statline.미응답{background:var(--gray-bg);border-color:#c5cdd9}
+  .badge.참석{background:#12804a;border-color:#0c5b34;color:#fff}
+  .badge.불참{background:#d92d20;border-color:#a81e14;color:#fff}
+  .badge.미응답{background:#5f6b7a;border-color:#48525f;color:#fff}
+  .mod{font-size:12.5px;color:var(--sub);margin:8px 0 0;min-height:17px}
 
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 0}
   .choice{
@@ -88,8 +97,6 @@
   .choice[data-v="참석"][aria-pressed="true"]{background:var(--green-bg);border-color:#7cc79a;color:var(--green)}
   .choice[data-v="불참"][aria-pressed="true"]{background:var(--red-bg);border-color:#e8a19b;color:var(--red)}
 
-  .lbl{display:block;font-size:12.5px;color:var(--sub);margin:14px 0 6px}
-  textarea{min-height:64px;resize:vertical;line-height:1.5}
   .save{
     width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--accent);
     color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;min-height:54px;
@@ -104,45 +111,6 @@
   .msg.busy{color:var(--sub)}
   .card>.msg:first-child{margin-top:0}
 
-  /* ---------- 관리자 ---------- */
-  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
-  .sum .box{border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
-  .sum .k{font-size:11.5px;color:var(--sub);display:block}
-  .sum .v{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.25}
-  .box.참석 .v{color:var(--green)} .box.불참 .v{color:var(--red)} .box.미응답 .v{color:var(--gray)}
-  .arow{border-top:1px solid #eef1f5;padding:11px 0}
-  .arow:first-of-type{border-top:0;padding-top:2px}
-  .arow .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .arow .who2{font-size:14.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .arow .who2 .cls{font-weight:500;color:var(--sub);font-size:11.5px;margin-left:5px}
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-  .seg button{
-    padding:9px 4px;border-radius:9px;border:1px solid var(--line);background:#fff;
-    font-family:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;min-height:40px;
-  }
-  .seg button[aria-pressed="true"][data-v="참석"]{background:var(--green-bg);border-color:#7cc79a;color:var(--green)}
-  .seg button[aria-pressed="true"][data-v="불참"]{background:var(--red-bg);border-color:#e8a19b;color:var(--red)}
-  .seg button[aria-pressed="true"][data-v="미응답"]{background:var(--gray-bg);border-color:#c5cdd9;color:#3d4653}
-  .arow .note{font-size:12px;color:var(--sub);margin:6px 0 0;word-break:break-word}
-  .sheetlink{display:block;margin:14px 0 0;font-size:13.5px;color:var(--accent);font-weight:700;word-break:break-all}
-  .wide{width:100%;margin-top:12px;padding:13px;border-radius:11px;border:1px solid var(--line);background:#eef1f5;color:#28313d;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:48px}
-  .hint{font-size:12px;color:var(--sub);margin:9px 0 0;line-height:1.45}
-
-  /* ---------- 암호 모달 ---------- */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
-  .modal[hidden]{display:none}
-  .modal>div{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:340px;display:grid;gap:10px}
-  .modal h2{font-size:15.5px;margin:0}
-  .modal p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.45}
-  #pin{
-    -webkit-text-security:disc;text-security:disc;letter-spacing:3px;text-align:center;
-    font-size:18px;padding:12px;
-  }
-  .modal .row{display:flex;gap:8px}
-  .modal .row button{flex:1;padding:12px 4px;border-radius:10px;border:0;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
-  .modal .row .ok{background:var(--accent);color:#fff}
-  .modal .row .no{background:#eef1f5;color:#28313d;border:1px solid var(--line)}
-
   a{color:var(--accent)}
   .foot{font-size:11.5px;color:var(--sub);text-align:center;margin:16px 0 0;line-height:1.5}
 
@@ -153,10 +121,9 @@
       --green-bg:#14351f;--green:#7ddc9a;--red-bg:#3d1714;--red:#ff9b93;
       --gray-bg:#232d3a;--gray:#a9b6c6;--warn-bg:#3a2d10;--warn-line:#6d5518;
     }
-    .choice,.seg button,.sum .box{background:#131a26;border-color:#3a465b;color:var(--text)}
-    input[type=text],textarea{background:#131a26;border-color:#3a465b;color:var(--text)}
-    .wide{color:#dbe3ee;background:#232d3a}
-    .arow{border-top-color:#243044}
+    .choice{background:#131a26;border-color:#3a465b;color:var(--text)}
+    input[type=text]{background:#131a26;border-color:#3a465b;color:var(--text)}
+    .statline .statlabel{color:var(--text)}
   }
 </style>
 </head>
@@ -165,7 +132,6 @@
 
   <header class="head">
     <h1 id="ttl">12월 24일(목) 맞춤형교실-책놀이 ·참여 여부 사전조사</h1>
-    <button type="button" class="pill" id="adminBtn" aria-pressed="false" aria-label="관리자 화면 열기">관리자</button>
   </header>
 
   <!-- 학부모 화면 -->
@@ -185,8 +151,8 @@
       <div class="who">
         <span class="name" id="rName">-</span>
       </div>
-      <div class="statline">
-        <span>현재 응답</span>
+      <div class="statline" id="rStat">
+        <span class="statlabel">현재 응답</span>
         <span class="badge 미응답" id="rBadge">미응답</span>
       </div>
       <p class="mod" id="rMod">아직 응답하지 않았어요.</p>
@@ -196,9 +162,6 @@
         <button type="button" class="choice" data-v="불참" aria-pressed="false">불참</button>
       </div>
 
-      <label class="lbl" for="note">비고 (선택)</label>
-      <textarea id="note" rows="2" maxlength="200" placeholder="담당자에게 미리 알릴 내용이 있으면 적어 주세요."></textarea>
-
       <button type="button" class="save" id="saveBtn">저장</button>
       <div class="msg" id="pmsg" role="status" aria-live="polite"></div>
     </section>
@@ -206,34 +169,6 @@
     <p class="foot">응답은 언제든 다시 이름을 입력해 <b>수정</b>할 수 있어요.</p>
   </div>
 
-  <!-- 관리자 화면 -->
-  <div id="adminView" hidden>
-    <section class="card" aria-label="관리자 현황">
-      <h2>관리자 · 12/24 참석 현황</h2>
-      <div class="sum" id="sum"></div>
-      <div id="alist"></div>
-      <a class="sheetlink" id="sheetLink" href="#" target="_blank" rel="noopener">구글 시트에서 원본 보기 →</a>
-      <p class="hint">버튼을 누르면 바로 시트에 저장돼요. ‘미응답’으로 되돌리면 비고·수정일시도 함께 비워집니다.</p>
-      <button type="button" class="wide" id="closeAdmin">학부모 화면으로 돌아가기</button>
-      <div class="msg" id="amsg" role="status" aria-live="polite"></div>
-    </section>
-  </div>
-
-</div>
-
-<!-- 암호 모달 -->
-<div class="modal" id="auth" hidden>
-  <div role="dialog" aria-modal="true" aria-labelledby="aTitle">
-    <h2 id="aTitle">관리자 암호</h2>
-    <p>암호를 입력하면 전체 현황을 볼 수 있어요.</p>
-    <!-- 자동완성·자동채우기 차단: name/autocomplete 고정값 + 포커스 전 readonly + CSS 마스킹 -->
-    <input type="text" id="pin" class="masked" name="admin-pin-entry" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="numeric" data-lpignore="true" data-form-type="other" readonly>
-    <div class="row">
-      <button type="button" class="ok" id="pinOk">확인</button>
-      <button type="button" class="no" id="pinNo">취소</button>
-    </div>
-    <div class="msg" id="pmsg2" role="status" aria-live="polite"></div>
-  </div>
 </div>
 
 <script>
@@ -248,14 +183,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var qEl = $('q'), goBtn = $('goBtn'), qmsg = $('qmsg');
   var respCard = $('respCard'), rName = $('rName'), rBadge = $('rBadge'), rMod = $('rMod');
-  var noteEl = $('note'), saveBtn = $('saveBtn'), pmsg = $('pmsg');
-  var authEl = $('auth'), pinEl = $('pin'), pmsg2 = $('pmsg2');
-  var adminBtn = $('adminBtn'), adminView = $('adminView'), parentView = $('parentView');
-  var sumEl = $('sum'), alistEl = $('alist'), sheetLink = $('sheetLink'), amsg = $('amsg');
+  var rStat = $('rStat');
+  var saveBtn = $('saveBtn'), pmsg = $('pmsg');
 
   var selected = null;   // {grade, ban, name}
   var picked = '';       // '참석' | '불참'
-  var pin = '';
   var busy = false;
   var looking = false;
 
@@ -264,13 +196,6 @@
   function say(el, text, kind) {
     el.textContent = text || '';
     el.className = 'msg' + (kind ? ' ' + kind : '');
-  }
-
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined && text !== null) e.textContent = text;
-    return e;
   }
 
   function callApi(payload) {
@@ -362,10 +287,10 @@
   function render(it) {
     rBadge.className = 'badge ' + it.status;
     rBadge.textContent = it.status;
+    rStat.className = 'statline ' + it.status;
     rMod.textContent = it.modified
       ? '마지막 수정 ' + it.modified
       : '아직 응답하지 않았어요.';
-    noteEl.value = it.note || '';
     setPicked('');
     var done = it.status === '참석' || it.status === '불참';
     saveBtn.textContent = done ? '수정 저장' : '저장';
@@ -419,14 +344,13 @@
     callApi({
       action: 'save',
       grade: selected.grade, ban: selected.ban, name: selected.name,
-      status: picked, note: noteEl.value
+      status: picked, note: ''
     }).then(function (r) {
       busy = false;
       if (r && r.ok && r.item) {
         render(r.item);
         say(pmsg, '저장했어요. ' + r.item.name + ' · ' + r.item.status +
           (r.item.modified ? ' (' + r.item.modified + ')' : ''), 'ok');
-        refreshAdminQuiet();
       } else {
         saveBtn.textContent = before;
         saveBtn.disabled = false;
@@ -439,146 +363,6 @@
       say(pmsg, err.message, 'err');
     });
   });
-
-  /* ---------------- 관리자 ---------------- */
-
-  function openAuth() {
-    pinEl.value = '';
-    pinEl.setAttribute('readonly', '');
-    if (document.activeElement === pinEl) pinEl.blur();
-    say(pmsg2, '', '');
-    authEl.hidden = false;
-  }
-
-  ['pointerdown', 'touchstart', 'mousedown', 'focus'].forEach(function (ev) {
-    pinEl.addEventListener(ev, function () {
-      if (pinEl.hasAttribute('readonly')) pinEl.removeAttribute('readonly');
-    }, { passive: true });
-  });
-
-  function closeAuth() { authEl.hidden = true; }
-
-  adminBtn.addEventListener('click', function () {
-    if (!adminView.hidden) { leaveAdmin(); return; }
-    openAuth();
-  });
-  $('pinNo').addEventListener('click', closeAuth);
-  $('pinOk').addEventListener('click', verifyPin);
-  pinEl.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.isComposing) verifyPin();
-  });
-
-  function verifyPin() {
-    var v = (pinEl.value || '').trim();
-    if (!v) { say(pmsg2, '암호를 입력해 주세요.', 'err'); return; }
-    $('pinOk').disabled = true;
-    say(pmsg2, '확인 중이에요...', 'busy');
-    callApi({ action: 'verifyPin', pin: v })
-      .then(function (r) {
-        $('pinOk').disabled = false;
-        if (r && r.ok) {
-          pin = v;
-          closeAuth();
-          adminView.hidden = false;
-          parentView.hidden = true;
-          adminBtn.setAttribute('aria-pressed', 'true');
-          adminBtn.textContent = '나가기';
-          renderAdmin(r);
-        } else {
-          say(pmsg2, (r && r.msg) || '암호가 맞지 않아요.', 'err');
-        }
-      })
-      .catch(function () {
-        $('pinOk').disabled = false;
-        say(pmsg2, '확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
-      });
-  }
-
-  function leaveAdmin() {
-    adminView.hidden = true;
-    parentView.hidden = false;
-    adminBtn.setAttribute('aria-pressed', 'false');
-    adminBtn.textContent = '관리자';
-    pin = '';
-    say(amsg, '', '');
-    say(pmsg, '', '');
-    // 관리자 화면에서 바꾼 내용이 학부모 화면에도 바로 반영되도록 현재 학생을 다시 조회합니다.
-    if (selected) {
-      var cur = selected;
-      callApiGet({ action: 'lookup', name: cur.name })
-        .then(function (r) {
-          if (r && r.ok && r.item) render(r.item);
-        })
-        .catch(function () {});
-    }
-  }
-  $('closeAdmin').addEventListener('click', leaveAdmin);
-
-  function renderAdmin(r) {
-    var s = (r && r.summary) || { attend: 0, absent: 0, none: 0, total: 0 };
-    sumEl.innerHTML = '';
-    [['참석', s.attend], ['불참', s.absent], ['미응답', s.none]].forEach(function (kv) {
-      var box = el('div', 'box ' + kv[0]);
-      box.appendChild(el('span', 'k', kv[0]));
-      box.appendChild(el('span', 'v', String(kv[1])));
-      sumEl.appendChild(box);
-    });
-    if (r && r.sheetUrl) sheetLink.href = r.sheetUrl;
-
-    alistEl.innerHTML = '';
-    (r && r.items || []).forEach(function (it) {
-      var row = el('div', 'arow');
-      var top = el('div', 'top');
-      var who = el('div', 'who2', it.name);
-      who.appendChild(el('span', 'cls', it.grade + ' ' + it.ban));
-      top.appendChild(who);
-      row.appendChild(top);
-
-      var seg = el('div', 'seg');
-      ['참석', '불참', '미응답'].forEach(function (v) {
-        var b = el('button', null, v);
-        b.type = 'button';
-        b.setAttribute('data-v', v);
-        b.setAttribute('aria-pressed', it.status === v ? 'true' : 'false');
-        b.addEventListener('click', function () { adminSet(it, v, b); });
-        seg.appendChild(b);
-      });
-      row.appendChild(seg);
-
-      if (it.note) row.appendChild(el('p', 'note', '비고: ' + it.note));
-      if (it.modified) row.appendChild(el('p', 'note', '수정 ' + it.modified));
-      alistEl.appendChild(row);
-    });
-  }
-
-  function adminSet(it, status, btn) {
-    if (!pin) return;
-    btn.disabled = true;
-    say(amsg, it.name + ' → ' + status + ' 저장 중...', 'busy');
-    callApi({
-      action: 'adminSet', pin: pin,
-      grade: it.grade, ban: it.ban, name: it.name,
-      status: status, note: it.note
-    }).then(function (r) {
-      if (r && r.ok) {
-        renderAdmin(r);
-        say(amsg, it.name + ' → ' + status + ' 저장했어요.', 'ok');
-      } else {
-        btn.disabled = false;
-        say(amsg, (r && r.msg) || '저장하지 못했어요.', 'err');
-      }
-    }).catch(function () {
-      btn.disabled = false;
-      say(amsg, '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
-    });
-  }
-
-  function refreshAdminQuiet() {
-    if (!pin || adminView.hidden) return;
-    callApi({ action: 'list', pin: pin }).then(function (r) {
-      if (r && r.ok) renderAdmin(r);
-    }).catch(function () {});
-  }
 
   /* ---------------- 시작 ---------------- */
   hideResult();
