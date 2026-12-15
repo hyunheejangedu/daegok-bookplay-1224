@@ -22,9 +22,9 @@
     --green-bg:#e6f4ea; --green:#137333;
     --red-bg:#fce8e6;  --red:#c5221f;
     --gray-bg:#eef1f5; --gray:#5f6b7a;
-    --warn-bg:#fff6e5; --warn-line:#f0c46b;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
@@ -63,22 +63,19 @@
   .go:active{background:var(--accent-dark)}
   .go:disabled{background:#a9c7bb;cursor:default}
 
-  /* ---------- 응답 ---------- */
-  .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
-  .who .name{font-size:17px;font-weight:800;letter-spacing:-.02em}
-  /* 현재 응답 강조 박스 */
+  /* ---------- 현재 응답 ---------- */
   .statline{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    margin:11px 0 0;padding:12px 14px;border-radius:13px;
+    padding:10px 14px;border-radius:12px;
     border:1.5px solid #c5cdd9;background:var(--gray-bg);
   }
   .statline .statlabel{
-    font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--text);
+    font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--text);
     white-space:nowrap;line-height:1.2;
   }
   .badge{
-    display:inline-block;min-width:96px;padding:8px 18px;border-radius:11px;
-    font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.1;
+    display:inline-block;min-width:72px;padding:6px 14px;border-radius:9px;
+    font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
     text-align:center;white-space:nowrap;color:#fff;border:1px solid transparent;
   }
   .statline.참석{background:var(--green-bg);border-color:#7cc79a}
@@ -87,9 +84,18 @@
   .badge.참석{background:#12804a;border-color:#0c5b34;color:#fff}
   .badge.불참{background:#d92d20;border-color:#a81e14;color:#fff}
   .badge.미응답{background:#5f6b7a;border-color:#48525f;color:#fff}
-  .mod{font-size:12.5px;color:var(--sub);margin:8px 0 0;min-height:17px}
+  .mod{font-size:12.5px;color:var(--sub);margin:7px 0 0;min-height:17px}
 
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 0}
+  /* ---------- 수정 버튼 ---------- */
+  .editBtn{
+    width:100%;margin-top:11px;padding:12px;border:1.5px solid var(--accent);border-radius:11px;
+    background:#fff;color:var(--accent);font-family:inherit;font-size:15.5px;font-weight:800;
+    cursor:pointer;min-height:48px;letter-spacing:-.01em;
+  }
+  .editBtn:active{background:var(--accent-weak)}
+
+  /* ---------- 선택 · 저장 ---------- */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .choice{
     padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
     font-family:inherit;font-size:16px;font-weight:700;color:var(--sub);cursor:pointer;min-height:52px;
@@ -98,14 +104,17 @@
   .choice[data-v="불참"][aria-pressed="true"]{background:var(--red-bg);border-color:#e8a19b;color:var(--red)}
 
   .save{
-    width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--accent);
-    color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;min-height:54px;
+    width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--accent);
+    color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;min-height:52px;
   }
   .save:active{background:var(--accent-dark)}
   .save:disabled{background:#a9c7bb;cursor:default}
-  .save.edit{background:#1d5c9e}
-  .save.edit:active{background:#164a80}
-  .msg{margin:11px 0 0;font-size:13.5px;line-height:1.5;min-height:0}
+  .cancel{
+    width:100%;margin-top:6px;padding:10px;border:0;border-radius:11px;background:transparent;
+    color:var(--sub);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:44px;
+  }
+  .cancel:active{background:var(--gray-bg)}
+  .msg{margin:10px 0 0;font-size:13.5px;line-height:1.5;min-height:0}
   .msg.ok{color:var(--green);font-weight:700}
   .msg.err{color:var(--red);font-weight:700}
   .msg.busy{color:var(--sub)}
@@ -119,11 +128,12 @@
       --bg:#0f151c;--card:#18202b;--line:#2b3646;--text:#e8edf5;--sub:#9aa7b8;
       --accent:#4fbf95;--accent-dark:#3aa77f;--accent-weak:#122a22;
       --green-bg:#14351f;--green:#7ddc9a;--red-bg:#3d1714;--red:#ff9b93;
-      --gray-bg:#232d3a;--gray:#a9b6c6;--warn-bg:#3a2d10;--warn-line:#6d5518;
+      --gray-bg:#232d3a;--gray:#a9b6c6;
     }
     .choice{background:#131a26;border-color:#3a465b;color:var(--text)}
     input[type=text]{background:#131a26;border-color:#3a465b;color:var(--text)}
     .statline .statlabel{color:var(--text)}
+    .editBtn{background:#131a26}
   }
 </style>
 </head>
@@ -148,25 +158,29 @@
 
     <section class="card" id="respCard" hidden aria-label="참석 여부 응답">
       <h2>2. 참석 여부</h2>
-      <div class="who">
-        <span class="name" id="rName">-</span>
-      </div>
-      <div class="statline" id="rStat">
+
+      <!-- 이미 응답한 경우: 현재 응답 + 수정 버튼 -->
+      <div class="statline" id="rStat" hidden>
         <span class="statlabel">현재 응답</span>
         <span class="badge 미응답" id="rBadge">미응답</span>
       </div>
-      <p class="mod" id="rMod">아직 응답하지 않았어요.</p>
+      <p class="mod" id="rMod" hidden></p>
+      <button type="button" class="editBtn" id="editBtn" hidden>수정</button>
 
-      <div class="opts">
-        <button type="button" class="choice" data-v="참석" aria-pressed="false">참석</button>
-        <button type="button" class="choice" data-v="불참" aria-pressed="false">불참</button>
+      <!-- 미응답이거나 수정 중일 때: 참석 / 불참 선택 + 저장 -->
+      <div id="formArea" hidden>
+        <div class="opts">
+          <button type="button" class="choice" data-v="참석" aria-pressed="false">참석</button>
+          <button type="button" class="choice" data-v="불참" aria-pressed="false">불참</button>
+        </div>
+        <button type="button" class="save" id="saveBtn">저장</button>
+        <button type="button" class="cancel" id="cancelBtn" hidden>취소</button>
       </div>
 
-      <button type="button" class="save" id="saveBtn">저장</button>
       <div class="msg" id="pmsg" role="status" aria-live="polite"></div>
     </section>
 
-    <p class="foot">응답은 언제든 다시 이름을 입력해 <b>수정</b>할 수 있어요.</p>
+    <p class="foot">응답은 언제든 <b>수정</b> 버튼으로 바꿀 수 있어요.</p>
   </div>
 
 </div>
@@ -182,11 +196,13 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var qEl = $('q'), goBtn = $('goBtn'), qmsg = $('qmsg');
-  var respCard = $('respCard'), rName = $('rName'), rBadge = $('rBadge'), rMod = $('rMod');
-  var rStat = $('rStat');
-  var saveBtn = $('saveBtn'), pmsg = $('pmsg');
+  var respCard = $('respCard'), rStat = $('rStat'), rBadge = $('rBadge'), rMod = $('rMod');
+  var editBtn = $('editBtn'), formArea = $('formArea');
+  var saveBtn = $('saveBtn'), cancelBtn = $('cancelBtn'), pmsg = $('pmsg');
 
   var selected = null;   // {grade, ban, name}
+  var current = '';      // 마지막으로 확인된 저장 상태 '참석' | '불참' | '미응답'
+  var mode = 'view';     // 'view' = 현재 응답+수정, 'edit' = 선택+저장
   var picked = '';       // '참석' | '불참'
   var busy = false;
   var looking = false;
@@ -236,6 +252,8 @@
   function hideResult() {
     respCard.hidden = true;
     selected = null;
+    current = '';
+    mode = 'view';
     picked = '';
     say(pmsg, '', '');
   }
@@ -279,23 +297,43 @@
   function showResult(it) {
     selected = { grade: it.grade, ban: it.ban, name: it.name };
     respCard.hidden = false;
-    rName.textContent = it.name;
     render(it);
     respCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function render(it) {
+    current = it.status;
     rBadge.className = 'badge ' + it.status;
     rBadge.textContent = it.status;
     rStat.className = 'statline ' + it.status;
     rMod.textContent = it.modified
       ? '마지막 수정 ' + it.modified
       : '아직 응답하지 않았어요.';
-    setPicked('');
-    var done = it.status === '참석' || it.status === '불참';
-    saveBtn.textContent = done ? '수정 저장' : '저장';
-    saveBtn.className = 'save' + (done ? ' edit' : '');
+    // 이미 응답했으면 '현재 응답 + 수정', 미응답이면 바로 '선택 + 저장'
+    setMode(responded() ? 'view' : 'edit');
+  }
+
+  function responded() {
+    return current === '참석' || current === '불참';
+  }
+
+  function setMode(m) {
+    mode = m;
+    var viewState = (m === 'view');
+    rStat.hidden = !viewState;
+    rMod.hidden = !viewState;
+    editBtn.hidden = !viewState;
+    formArea.hidden = viewState;
+    cancelBtn.hidden = !(m === 'edit' && responded());
+    saveBtn.textContent = '저장';
     saveBtn.disabled = false;
+    if (viewState) {
+      setPicked('');
+      say(pmsg, '', '');
+    } else {
+      // 수정으로 들어가면 지금 저장된 값을 미리 골라 둡니다
+      setPicked(responded() ? current : '');
+    }
   }
 
   function setPicked(v) {
@@ -317,6 +355,19 @@
     }
   })();
 
+  // 수정 → 선택·저장 화면 열기
+  editBtn.addEventListener('click', function () {
+    setMode('edit');
+    say(pmsg, '', '');
+    formArea.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+
+  // 취소 → 현재 응답으로 되돌아가기
+  cancelBtn.addEventListener('click', function () {
+    if (busy) return;
+    setMode('view');
+  });
+
   goBtn.addEventListener('click', doLookup);
   qEl.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.isComposing) {
@@ -337,7 +388,6 @@
     }
     busy = true;
     saveBtn.disabled = true;
-    var before = saveBtn.textContent;
     saveBtn.textContent = '저장 중...';
     say(pmsg, '저장 중이에요...', 'busy');
 
@@ -349,16 +399,16 @@
       busy = false;
       if (r && r.ok && r.item) {
         render(r.item);
-        say(pmsg, '저장했어요. ' + r.item.name + ' · ' + r.item.status +
+        say(pmsg, '저장했어요. ' + r.item.status +
           (r.item.modified ? ' (' + r.item.modified + ')' : ''), 'ok');
       } else {
-        saveBtn.textContent = before;
+        saveBtn.textContent = '저장';
         saveBtn.disabled = false;
         say(pmsg, (r && r.msg) || '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
       }
     }).catch(function (err) {
       busy = false;
-      saveBtn.textContent = before;
+      saveBtn.textContent = '저장';
       saveBtn.disabled = false;
       say(pmsg, err.message, 'err');
     });
