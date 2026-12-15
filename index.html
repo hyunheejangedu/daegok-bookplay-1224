@@ -531,6 +531,8 @@
     adminBtn.textContent = '관리자';
     pin = '';
     say(amsg, '', '');
+    // 관리자 화면에서 바꾼 내용이 학부모 화면에도 바로 반영되도록 현재 학생을 다시 조회합니다.
+    if (selected) lookup(selected);
   }
   $('closeAdmin').addEventListener('click', leaveAdmin);
 
