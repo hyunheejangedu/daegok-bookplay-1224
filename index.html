@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b52">
+<title>대곡초 책놀이 12/24 조사</title>
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --line:#dde3ec;
+    --text:#1f2328;
+    --sub:#5f6b7a;
+    --accent:#1f6b52;
+    --accent-dark:#14503c;
+    --accent-weak:#e6f2ed;
+    --green-bg:#e6f4ea; --green:#137333;
+    --red-bg:#fce8e6;  --red:#c5221f;
+    --gray-bg:#eef1f5; --gray:#5f6b7a;
+    --warn-bg:#fff6e5; --warn-line:#f0c46b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:14px 14px calc(30px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ---------- 헤더 ---------- */
+  .head{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+  h1{
+    font-size:clamp(17px,5.2vw,21px);font-weight:800;letter-spacing:-.03em;
+    margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pill{
+    flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;
+    background:var(--accent);color:#fff;border:1px solid var(--accent);
+    font-family:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;
+  }
+  .pill:active{background:var(--accent-dark)}
+  .pill[aria-pressed="true"]{background:var(--accent-dark);box-shadow:inset 0 0 0 2px #8fdcc0}
+  .sub{font-size:12.5px;color:var(--sub);margin:0 0 12px;line-height:1.4}
+
+  /* ---------- 카드 ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px;margin:11px 0;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .card h2{font-size:14.5px;margin:0 0 9px;letter-spacing:-.01em}
+  .notice{border-color:#cfe3da;background:#fbfefc;border-left:4px solid var(--accent)}
+  .notice h2{color:var(--accent-dark)}
+  .notice p{margin:0 0 8px;font-size:14px;line-height:1.6}
+  .notice p:last-child{margin-bottom:0}
+  .notice .point{
+    background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:9px;
+    padding:8px 10px;font-weight:700;color:#7a5200;font-size:13.5px;line-height:1.5;
+  }
+
+  /* ---------- 검색 · 명단 ---------- */
+  input[type=text],textarea{
+    width:100%;padding:11px 12px;border:1px solid #c5cdd9;border-radius:10px;
+    font-family:inherit;font-size:16px;color:var(--text);background:#fff;appearance:none;
+  }
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+  .roster{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .chip{
+    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+    padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;
+    font-family:inherit;text-align:left;cursor:pointer;min-height:52px;justify-content:center;
+  }
+  .chip .nm{font-size:15px;font-weight:700;color:var(--text);line-height:1.2}
+  .chip .cls{font-size:11.5px;color:var(--sub)}
+  .chip.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 2px rgba(31,107,82,.15)}
+  .empty{font-size:13px;color:var(--sub);margin:10px 0 0}
+
+  /* ---------- 응답 ---------- */
+  .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .who .name{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .who .cls{font-size:12.5px;color:var(--sub)}
+  .statline{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:var(--sub);flex-wrap:wrap}
+  .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
+  .badge.참석{background:var(--green-bg);color:var(--green)}
+  .badge.불참{background:var(--red-bg);color:var(--red)}
+  .badge.미응답{background:var(--gray-bg);color:var(--gray)}
+  .mod{font-size:12.5px;color:var(--sub);margin:7px 0 0;min-height:17px}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 0}
+  .choice{
+    padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-family:inherit;font-size:16px;font-weight:700;color:var(--sub);cursor:pointer;min-height:52px;
+  }
+  .choice[data-v="참석"][aria-pressed="true"]{background:var(--green-bg);border-color:#7cc79a;color:var(--green)}
+  .choice[data-v="불참"][aria-pressed="true"]{background:var(--red-bg);border-color:#e8a19b;color:var(--red)}
+
+  .lbl{display:block;font-size:12.5px;color:var(--sub);margin:14px 0 6px}
+  textarea{min-height:64px;resize:vertical;line-height:1.5}
+  .save{
+    width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--accent);
+    color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;min-height:54px;
+  }
+  .save:active{background:var(--accent-dark)}
+  .save:disabled{background:#a9c7bb;cursor:default}
+  .msg{margin:11px 0 0;font-size:13.5px;line-height:1.5;min-height:0}
+  .msg.ok{color:var(--green);font-weight:700}
+  .msg.err{color:var(--red);font-weight:700}
+  .msg.busy{color:var(--sub)}
+  .loading{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--sub);margin:12px 0 0}
+  .spinner{width:15px;height:15px;border-radius:50%;border:2px solid #c9d6ea;border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- 관리자 ---------- */
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .sum .box{border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
+  .sum .k{font-size:11.5px;color:var(--sub);display:block}
+  .sum .v{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.25}
+  .box.참석 .v{color:var(--green)} .box.불참 .v{color:var(--red)} .box.미응답 .v{color:var(--gray)}
+  .arow{border-top:1px solid #eef1f5;padding:11px 0}
+  .arow:first-of-type{border-top:0;padding-top:2px}
+  .arow .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .arow .who2{font-size:14.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .arow .who2 .cls{font-weight:500;color:var(--sub);font-size:11.5px;margin-left:5px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .seg button{
+    padding:9px 4px;border-radius:9px;border:1px solid var(--line);background:#fff;
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;min-height:40px;
+  }
+  .seg button[aria-pressed="true"][data-v="참석"]{background:var(--green-bg);border-color:#7cc79a;color:var(--green)}
+  .seg button[aria-pressed="true"][data-v="불참"]{background:var(--red-bg);border-color:#e8a19b;color:var(--red)}
+  .seg button[aria-pressed="true"][data-v="미응답"]{background:var(--gray-bg);border-color:#c5cdd9;color:#3d4653}
+  .arow .note{font-size:12px;color:var(--sub);margin:6px 0 0;word-break:break-word}
+  .sheetlink{display:block;margin:14px 0 0;font-size:13.5px;color:var(--accent);font-weight:700;word-break:break-all}
+  .wide{width:100%;margin-top:12px;padding:13px;border-radius:11px;border:1px solid var(--line);background:#eef1f5;color:#28313d;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:48px}
+  .hint{font-size:12px;color:var(--sub);margin:9px 0 0;line-height:1.45}
+
+  /* ---------- 암호 모달 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+  .modal[hidden]{display:none}
+  .modal>div{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:340px;display:grid;gap:10px}
+  .modal h2{font-size:15.5px;margin:0}
+  .modal p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.45}
+  #pin{
+    -webkit-text-security:disc;text-security:disc;letter-spacing:3px;text-align:center;
+    font-size:18px;padding:12px;
+  }
+  .modal .row{display:flex;gap:8px}
+  .modal .row button{flex:1;padding:12px 4px;border-radius:10px;border:0;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+  .modal .row .ok{background:var(--accent);color:#fff}
+  .modal .row .no{background:#eef1f5;color:#28313d;border:1px solid var(--line)}
+
+  a{color:var(--accent)}
+  .foot{font-size:11.5px;color:var(--sub);text-align:center;margin:16px 0 0;line-height:1.5}
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f151c;--card:#18202b;--line:#2b3646;--text:#e8edf5;--sub:#9aa7b8;
+      --accent:#4fbf95;--accent-dark:#3aa77f;--accent-weak:#122a22;
+      --green-bg:#14351f;--green:#7ddc9a;--red-bg:#3d1714;--red:#ff9b93;
+      --gray-bg:#232d3a;--gray:#a9b6c6;--warn-bg:#3a2d10;--warn-line:#6d5518;
+    }
+    .notice{background:#121a22;border-color:#24463a}
+    .notice .point{color:#ffd88a}
+    input.sub,.chip,.choice,.seg button,.sum .box,.wide{background:#131a26;border-color:#3a465b;color:var(--text)}
+    input[type=text],textarea{background:#131a26;border-color:#3a465b;color:var(--text)}
+    .chip .nm{color:var(--text)}
+    .wide{color:#dbe3ee;background:#232d3a}
+    .arow{border-top-color:#243044}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <h1 id="ttl">대곡초 책놀이 12/24 조사</h1>
+    <button type="button" class="pill" id="adminBtn" aria-pressed="false" aria-label="관리자 화면 열기">관리자</button>
+  </header>
+  <p class="sub">대곡초 맞춤형교실(목) 책놀이 · 12월 24일(목) 참석 여부 사전조사</p>
+
+  <!-- 안내 -->
+  <section class="card notice" aria-label="안내">
+    <h2>안내</h2>
+    <p>12월 24일(목) 정규수업이 1시간 앞당겨진 12:40에 종료됨에 따라, 수업 시작 전까지 교내 공간에서 담당자와 함께 대기한 후 13:40~15:10 정상 운영합니다.</p>
+    <p class="point">당일 학생 참석 여부를 응답(또는 수정)해 주세요.</p>
+  </section>
+
+  <!-- 학부모 화면 -->
+  <div id="parentView">
+
+    <section class="card" aria-label="학생 선택">
+      <h2>1. 학생을 선택해 주세요</h2>
+      <input type="text" id="q" placeholder="이름 검색 (예: 이산)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <div class="roster" id="roster"></div>
+      <p class="empty" id="noHit" hidden>해당하는 학생이 없어요. 이름을 다시 확인해 주세요.</p>
+    </section>
+
+    <section class="card" id="respCard" hidden aria-label="참석 여부 응답">
+      <div class="who">
+        <span class="name" id="rName">-</span>
+        <span class="cls" id="rCls"></span>
+      </div>
+      <div class="statline">
+        <span>현재 응답</span>
+        <span class="badge 미응답" id="rBadge">미응답</span>
+      </div>
+      <p class="mod" id="rMod">아직 응답하지 않았어요.</p>
+
+      <div class="opts">
+        <button type="button" class="choice" data-v="참석" aria-pressed="false">참석</button>
+        <button type="button" class="choice" data-v="불참" aria-pressed="false">불참</button>
+      </div>
+
+      <label class="lbl" for="note">비고 (선택) — 예: 하교 후 12:40에 바로 참석</label>
+      <textarea id="note" rows="2" maxlength="200" placeholder="담당자에게 미리 알릴 내용이 있으면 적어 주세요."></textarea>
+
+      <button type="button" class="save" id="saveBtn">저장하기</button>
+      <div class="msg" id="pmsg" role="status" aria-live="polite"></div>
+    </section>
+
+    <p class="foot">응답은 언제든 다시 들어와 <b>수정</b>할 수 있어요.</p>
+  </div>
+
+  <!-- 관리자 화면 -->
+  <div id="adminView" hidden>
+    <section class="card" aria-label="관리자 현황">
+      <h2>관리자 · 12/24 참석 현황</h2>
+      <div class="sum" id="sum"></div>
+      <div id="alist"></div>
+      <a class="sheetlink" id="sheetLink" href="#" target="_blank" rel="noopener">구글 시트에서 원본 보기 →</a>
+      <p class="hint">버튼을 누르면 바로 시트에 저장돼요. ‘미응답’으로 되돌리면 비고·수정일시도 함께 비워집니다.</p>
+      <button type="button" class="wide" id="closeAdmin">학부모 화면으로 돌아가기</button>
+      <div class="msg" id="amsg" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+
+</div>
+
+<!-- 암호 모달 -->
+<div class="modal" id="auth" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="aTitle">
+    <h2 id="aTitle">관리자 암호</h2>
+    <p>암호를 입력하면 전체 현황을 볼 수 있어요.</p>
+    <!-- 자동완성·자동채우기 차단: name/autocomplete 고정값 + 포커스 전 readonly + CSS 마스킹 -->
+    <input type="text" id="pin" class="masked" name="admin-pin-entry" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="numeric" data-lpignore="true" data-form-type="other" readonly>
+    <div class="row">
+      <button type="button" class="ok" id="pinOk">확인</button>
+      <button type="button" class="no" id="pinNo">취소</button>
+    </div>
+    <div class="msg" id="pmsg2" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 배포한 Apps Script API 주소
+  var API = 'https://script.google.com/macros/s/AKfycbw-4LFkrHJ41SELpDEdR_5JpEyDYXkHLpC1qwCm7lGvgUiDZComncJfHjbEyAQ6jEILGQ/exec';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var qEl = $('q'), rosterEl = $('roster'), noHitEl = $('noHit');
+  var respCard = $('respCard'), rName = $('rName'), rCls = $('rCls'), rBadge = $('rBadge'), rMod = $('rMod');
+  var noteEl = $('note'), saveBtn = $('saveBtn'), pmsg = $('pmsg');
+  var authEl = $('auth'), pinEl = $('pin'), pmsg2 = $('pmsg2');
+  var adminBtn = $('adminBtn'), adminView = $('adminView'), parentView = $('parentView');
+  var sumEl = $('sum'), alistEl = $('alist'), sheetLink = $('sheetLink'), amsg = $('amsg');
+
+  var roster = [];       // [{grade, ban, name}]
+  var selected = null;   // {grade, ban, name}
+  var picked = '';       // '참석' | '불참' 선택 상태
+  var pin = '';
+  var busy = false;
+
+  /* ---------------- 공통 ---------------- */
+
+  function say(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function labelOf(s) { return s.grade + ' ' + s.ban + ' ' + s.name; }
+
+  function callApi(payload) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text();
+    }).then(function (t) {
+      return parse(t);
+    }).catch(function () {
+      return callApiGet(payload);
+    });
+  }
+
+  function callApiGet(payload) {
+    var qs = [];
+    Object.keys(payload).forEach(function (k) {
+      qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]));
+    });
+    var url = API + (API.indexOf('?') === -1 ? '?' : '&') + qs.join('&') + '&t=' + Date.now();
+    return fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' })
+      .then(function (res) { return res.text(); })
+      .then(function (t) { return parse(t); })
+      .catch(function () { throw new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); });
+  }
+
+  function parse(t) {
+    try { return JSON.parse(t); }
+    catch (e) { throw new Error('서버 응답을 읽지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+  }
+
+  /* ---------------- 명단 ---------------- */
+
+  function loadConfig() {
+    callApiGet({ action: 'config' })
+      .then(function (r) {
+        if (r && r.ok && r.config) {
+          roster = r.config.roster || [];
+          if (r.config.sheetUrl) sheetLink.href = r.config.sheetUrl;
+          drawRoster(qEl.value);
+        }
+      })
+      .catch(function () { /* 화면은 그대로, 선택 시 다시 시도 */ });
+  }
+
+  function drawRoster(filter) {
+    var f = (filter || '').replace(/\s+/g, '');
+    rosterEl.innerHTML = '';
+    var shown = 0;
+    roster.forEach(function (s) {
+      if (f && labelOf(s).replace(/\s+/g, '').indexOf(f) === -1) return;
+      shown++;
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('data-name', s.name);
+      if (selected && selected.name === s.name && selected.ban === s.ban) b.className += ' sel';
+      b.appendChild(el('span', 'nm', s.name));
+      b.appendChild(el('span', 'cls', s.grade + ' ' + s.ban));
+      b.addEventListener('click', function () { select(s); });
+      rosterEl.appendChild(b);
+    });
+    noHitEl.hidden = shown !== 0 || !f;
+  }
+
+  /* ---------------- 조회 ---------------- */
+
+  function select(s) {
+    selected = { grade: s.grade, ban: s.ban, name: s.name };
+    picked = '';
+    noteEl.value = '';
+    drawRoster(qEl.value);
+    respCard.hidden = false;
+    rName.textContent = s.name;
+    rCls.textContent = s.grade + ' ' + s.ban;
+    rBadge.className = 'badge 미응답';
+    rBadge.textContent = '확인 중';
+    rMod.textContent = '';
+    setPicked('');
+    saveBtn.textContent = '저장하기';
+    saveBtn.disabled = true;
+    say(pmsg, '', '');
+    respCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    lookup(selected);
+  }
+
+  function lookup(s) {
+    callApiGet({ action: 'lookup', name: s.name, grade: s.grade, ban: s.ban })
+      .then(function (r) {
+        if (r && r.ok && r.item) {
+          render(r.item);
+        } else {
+          say(pmsg, (r && r.msg) || '학생 정보를 불러오지 못했어요.', 'err');
+          rBadge.textContent = '미응답';
+          rBadge.className = 'badge 미응답';
+          saveBtn.disabled = false;
+        }
+      })
+      .catch(function (err) {
+        say(pmsg, err.message, 'err');
+        rBadge.textContent = '미응답';
+        rBadge.className = 'badge 미응답';
+        saveBtn.disabled = false;
+      });
+  }
+
+  function render(it) {
+    rBadge.className = 'badge ' + it.status;
+    rBadge.textContent = it.status;
+    rMod.textContent = it.modified
+      ? '마지막 수정 ' + it.modified
+      : '아직 응답하지 않았어요.';
+    noteEl.value = it.note || '';
+    setPicked('');
+    saveBtn.textContent = it.status === '미응답' ? '저장하기' : '수정 저장';
+    saveBtn.disabled = false;
+  }
+
+  function setPicked(v) {
+    picked = v;
+    var btns = document.querySelectorAll('.choice');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-v') === v ? 'true' : 'false');
+    }
+  }
+
+  /* ---------------- 저장 ---------------- */
+
+  saveBtn.addEventListener('click', function () {
+    if (busy) return;
+    if (!selected) { say(pmsg, '학생을 먼저 선택해 주세요.', 'err'); return; }
+    if (picked !== '참석' && picked !== '불참') {
+      say(pmsg, '참석 또는 불참을 먼저 선택해 주세요.', 'err');
+      return;
+    }
+    busy = true;
+    saveBtn.disabled = true;
+    var before = saveBtn.textContent;
+    saveBtn.textContent = '저장 중...';
+    say(pmsg, '저장 중이에요...', 'busy');
+
+    callApi({
+      action: 'save',
+      grade: selected.grade, ban: selected.ban, name: selected.name,
+      status: picked, note: noteEl.value
+    }).then(function (r) {
+      busy = false;
+      if (r && r.ok && r.item) {
+        render(r.item);
+        say(pmsg, '저장했어요. ' + labelOf(r.item) + ' · ' + r.item.status +
+          (r.item.modified ? ' (' + r.item.modified + ')' : ''), 'ok');
+        refreshAdminQuiet();
+      } else {
+        saveBtn.textContent = before;
+        saveBtn.disabled = false;
+        say(pmsg, (r && r.msg) || '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
+      }
+    }).catch(function (err) {
+      busy = false;
+      saveBtn.textContent = before;
+      saveBtn.disabled = false;
+      say(pmsg, err.message, 'err');
+    });
+  });
+
+  /* ---------------- 관리자 ---------------- */
+
+  function openAuth() {
+    pinEl.value = '';
+    pinEl.setAttribute('readonly', '');
+    if (document.activeElement === pinEl) pinEl.blur();
+    say(pmsg2, '', '');
+    authEl.hidden = false;
+  }
+
+  ['pointerdown', 'touchstart', 'mousedown', 'focus'].forEach(function (ev) {
+    pinEl.addEventListener(ev, function () {
+      if (pinEl.hasAttribute('readonly')) pinEl.removeAttribute('readonly');
+    }, { passive: true });
+  });
+
+  function closeAuth() { authEl.hidden = true; }
+
+  adminBtn.addEventListener('click', function () {
+    if (!adminView.hidden) { leaveAdmin(); return; }
+    openAuth();
+  });
+  $('pinNo').addEventListener('click', closeAuth);
+  $('pinOk').addEventListener('click', verifyPin);
+  pinEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) verifyPin();
+  });
+
+  function verifyPin() {
+    var v = (pinEl.value || '').trim();
+    if (!v) { say(pmsg2, '암호를 입력해 주세요.', 'err'); return; }
+    $('pinOk').disabled = true;
+    say(pmsg2, '확인 중이에요...', 'busy');
+    callApi({ action: 'verifyPin', pin: v })
+      .then(function (r) {
+        $('pinOk').disabled = false;
+        if (r && r.ok) {
+          pin = v;
+          closeAuth();
+          adminView.hidden = false;
+          parentView.hidden = true;
+          adminBtn.setAttribute('aria-pressed', 'true');
+          adminBtn.textContent = '나가기';
+          renderAdmin(r);
+        } else {
+          say(pmsg2, (r && r.msg) || '암호가 맞지 않아요.', 'err');
+        }
+      })
+      .catch(function () {
+        $('pinOk').disabled = false;
+        say(pmsg2, '확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
+      });
+  }
+
+  function leaveAdmin() {
+    adminView.hidden = true;
+    parentView.hidden = false;
+    adminBtn.setAttribute('aria-pressed', 'false');
+    adminBtn.textContent = '관리자';
+    pin = '';
+    say(amsg, '', '');
+  }
+  $('closeAdmin').addEventListener('click', leaveAdmin);
+
+  function renderAdmin(r) {
+    var s = (r && r.summary) || { attend: 0, absent: 0, none: 0, total: 0 };
+    sumEl.innerHTML = '';
+    [['참석', s.attend], ['불참', s.absent], ['미응답', s.none]].forEach(function (kv) {
+      var box = el('div', 'box ' + kv[0]);
+      box.appendChild(el('span', 'k', kv[0]));
+      box.appendChild(el('span', 'v', String(kv[1])));
+      sumEl.appendChild(box);
+    });
+    if (r && r.sheetUrl) sheetLink.href = r.sheetUrl;
+
+    alistEl.innerHTML = '';
+    (r && r.items || []).forEach(function (it) {
+      var row = el('div', 'arow');
+      var top = el('div', 'top');
+      var who = el('div', 'who2', it.name);
+      who.appendChild(el('span', 'cls', it.grade + ' ' + it.ban));
+      top.appendChild(who);
+      row.appendChild(top);
+
+      var seg = el('div', 'seg');
+      ['참석', '불참', '미응답'].forEach(function (v) {
+        var b = el('button', null, v);
+        b.type = 'button';
+        b.setAttribute('data-v', v);
+        b.setAttribute('aria-pressed', it.status === v ? 'true' : 'false');
+        b.addEventListener('click', function () { adminSet(it, v, b); });
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+
+      if (it.note) row.appendChild(el('p', 'note', '비고: ' + it.note));
+      if (it.modified) row.appendChild(el('p', 'note', '수정 ' + it.modified));
+      alistEl.appendChild(row);
+    });
+  }
+
+  function adminSet(it, status, btn) {
+    if (!pin) return;
+    btn.disabled = true;
+    say(amsg, it.name + ' → ' + status + ' 저장 중...', 'busy');
+    callApi({
+      action: 'adminSet', pin: pin,
+      grade: it.grade, ban: it.ban, name: it.name,
+      status: status, note: it.note
+    }).then(function (r) {
+      if (r && r.ok) {
+        renderAdmin(r);
+        say(amsg, it.name + ' → ' + status + ' 저장했어요.', 'ok');
+      } else {
+        btn.disabled = false;
+        say(amsg, (r && r.msg) || '저장하지 못했어요.', 'err');
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      say(amsg, '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
+    });
+  }
+
+  function refreshAdminQuiet() {
+    if (!pin || adminView.hidden) return;
+    callApi({ action: 'list', pin: pin }).then(function (r) {
+      if (r && r.ok) renderAdmin(r);
+    }).catch(function () {});
+  }
+
+  /* ---------------- 검색 ---------------- */
+
+  qEl.addEventListener('input', function () {
+    drawRoster(qEl.value);
+  });
+  qEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    var f = qEl.value.replace(/\s+/g, '');
+    if (!f) return;
+    var hit = roster.filter(function (s) { return labelOf(s).replace(/\s+/g, '').indexOf(f) !== -1; });
+    if (hit.length === 1) { select(hit[0]); qEl.blur(); }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  drawRoster('');
+  loadConfig();
+})();
+</script>
+</body>
+</html>
