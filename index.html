@@ -7,7 +7,8 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b52">
-<title>대곡초 책놀이 12/24 조사</title>
+<meta name="robots" content="noindex, nofollow">
+<title>12월 24일(목) 맞춤형교실-책놀이 ·참여 여부 사전조사</title>
 <style>
   :root{
     --bg:#f6f8fb;
@@ -34,10 +35,10 @@
   .wrap{max-width:560px;margin:0 auto}
 
   /* ---------- 헤더 ---------- */
-  .head{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+  .head{display:flex;align-items:center;gap:8px;margin:2px 0 12px}
   h1{
-    font-size:clamp(17px,5.2vw,21px);font-weight:800;letter-spacing:-.03em;
-    margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:clamp(13.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.32;
+    margin:0;flex:1 1 auto;min-width:0;word-break:keep-all;
   }
   .pill{
     flex:0 0 auto;height:34px;padding:0 13px;border-radius:17px;
@@ -46,7 +47,6 @@
   }
   .pill:active{background:var(--accent-dark)}
   .pill[aria-pressed="true"]{background:var(--accent-dark);box-shadow:inset 0 0 0 2px #8fdcc0}
-  .sub{font-size:12.5px;color:var(--sub);margin:0 0 12px;line-height:1.4}
 
   /* ---------- 카드 ---------- */
   .card{
@@ -54,31 +54,21 @@
     padding:15px;margin:11px 0;box-shadow:0 1px 2px rgba(16,24,40,.04);
   }
   .card h2{font-size:14.5px;margin:0 0 9px;letter-spacing:-.01em}
-  .notice{border-color:#cfe3da;background:#fbfefc;border-left:4px solid var(--accent)}
-  .notice h2{color:var(--accent-dark)}
-  .notice p{margin:0 0 8px;font-size:14px;line-height:1.6}
-  .notice p:last-child{margin-bottom:0}
-  .notice .point{
-    background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:9px;
-    padding:8px 10px;font-weight:700;color:#7a5200;font-size:13.5px;line-height:1.5;
-  }
 
-  /* ---------- 검색 · 명단 ---------- */
+  /* ---------- 이름 입력 · 조회 ---------- */
+  .find{display:flex;gap:8px;align-items:stretch}
   input[type=text],textarea{
     width:100%;padding:11px 12px;border:1px solid #c5cdd9;border-radius:10px;
     font-family:inherit;font-size:16px;color:var(--text);background:#fff;appearance:none;
   }
   input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
-  .roster{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-  .chip{
-    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
-    padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;
-    font-family:inherit;text-align:left;cursor:pointer;min-height:52px;justify-content:center;
+  .find input[type=text]{flex:1 1 auto;min-width:0}
+  .go{
+    flex:0 0 auto;padding:0 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;
+    font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;min-height:48px;
   }
-  .chip .nm{font-size:15px;font-weight:700;color:var(--text);line-height:1.2}
-  .chip .cls{font-size:11.5px;color:var(--sub)}
-  .chip.sel{border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 2px rgba(31,107,82,.15)}
-  .empty{font-size:13px;color:var(--sub);margin:10px 0 0}
+  .go:active{background:var(--accent-dark)}
+  .go:disabled{background:#a9c7bb;cursor:default}
 
   /* ---------- 응답 ---------- */
   .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
@@ -107,13 +97,13 @@
   }
   .save:active{background:var(--accent-dark)}
   .save:disabled{background:#a9c7bb;cursor:default}
+  .save.edit{background:#1d5c9e}
+  .save.edit:active{background:#164a80}
   .msg{margin:11px 0 0;font-size:13.5px;line-height:1.5;min-height:0}
   .msg.ok{color:var(--green);font-weight:700}
   .msg.err{color:var(--red);font-weight:700}
   .msg.busy{color:var(--sub)}
-  .loading{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--sub);margin:12px 0 0}
-  .spinner{width:15px;height:15px;border-radius:50%;border:2px solid #c9d6ea;border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .card>.msg:first-child{margin-top:0}
 
   /* ---------- 관리자 ---------- */
   .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
@@ -164,11 +154,8 @@
       --green-bg:#14351f;--green:#7ddc9a;--red-bg:#3d1714;--red:#ff9b93;
       --gray-bg:#232d3a;--gray:#a9b6c6;--warn-bg:#3a2d10;--warn-line:#6d5518;
     }
-    .notice{background:#121a22;border-color:#24463a}
-    .notice .point{color:#ffd88a}
-    input.sub,.chip,.choice,.seg button,.sum .box,.wide{background:#131a26;border-color:#3a465b;color:var(--text)}
+    .choice,.seg button,.sum .box{background:#131a26;border-color:#3a465b;color:var(--text)}
     input[type=text],textarea{background:#131a26;border-color:#3a465b;color:var(--text)}
-    .chip .nm{color:var(--text)}
     .wide{color:#dbe3ee;background:#232d3a}
     .arow{border-top-color:#243044}
   }
@@ -178,29 +165,24 @@
 <div class="wrap">
 
   <header class="head">
-    <h1 id="ttl">대곡초 책놀이 12/24 조사</h1>
+    <h1 id="ttl">12월 24일(목) 맞춤형교실-책놀이 ·참여 여부 사전조사</h1>
     <button type="button" class="pill" id="adminBtn" aria-pressed="false" aria-label="관리자 화면 열기">관리자</button>
   </header>
-  <p class="sub">대곡초 맞춤형교실(목) 책놀이 · 12월 24일(목) 참석 여부 사전조사</p>
-
-  <!-- 안내 -->
-  <section class="card notice" aria-label="안내">
-    <h2>안내</h2>
-    <p>12월 24일(목) 정규수업이 1시간 앞당겨진 12:40에 종료됨에 따라, 수업 시작 전까지 교내 공간에서 담당자와 함께 대기한 후 13:40~15:10 정상 운영합니다.</p>
-    <p class="point">당일 학생 참석 여부를 응답(또는 수정)해 주세요.</p>
-  </section>
 
   <!-- 학부모 화면 -->
   <div id="parentView">
 
-    <section class="card" aria-label="학생 선택">
-      <h2>1. 학생을 선택해 주세요</h2>
-      <input type="text" id="q" placeholder="이름 검색 (예: 이산)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-      <div class="roster" id="roster"></div>
-      <p class="empty" id="noHit" hidden>해당하는 학생이 없어요. 이름을 다시 확인해 주세요.</p>
+    <section class="card" aria-label="학생 이름 입력">
+      <h2>1. 학생이름</h2>
+      <div class="find">
+        <input type="text" id="q" placeholder="학생 이름 (예: 이산)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="go" id="goBtn">조회</button>
+      </div>
+      <div class="msg" id="qmsg" role="status" aria-live="polite"></div>
     </section>
 
     <section class="card" id="respCard" hidden aria-label="참석 여부 응답">
+      <h2>2. 참석 여부</h2>
       <div class="who">
         <span class="name" id="rName">-</span>
         <span class="cls" id="rCls"></span>
@@ -219,11 +201,11 @@
       <label class="lbl" for="note">비고 (선택) — 예: 하교 후 12:40에 바로 참석</label>
       <textarea id="note" rows="2" maxlength="200" placeholder="담당자에게 미리 알릴 내용이 있으면 적어 주세요."></textarea>
 
-      <button type="button" class="save" id="saveBtn">저장하기</button>
+      <button type="button" class="save" id="saveBtn">저장</button>
       <div class="msg" id="pmsg" role="status" aria-live="polite"></div>
     </section>
 
-    <p class="foot">응답은 언제든 다시 들어와 <b>수정</b>할 수 있어요.</p>
+    <p class="foot">응답은 언제든 다시 이름을 입력해 <b>수정</b>할 수 있어요.</p>
   </div>
 
   <!-- 관리자 화면 -->
@@ -263,19 +245,21 @@
   // 배포한 Apps Script API 주소
   var API = 'https://script.google.com/macros/s/AKfycbw-4LFkrHJ41SELpDEdR_5JpEyDYXkHLpC1qwCm7lGvgUiDZComncJfHjbEyAQ6jEILGQ/exec';
 
+  var NOT_FOUND = '등록된 명단에서 찾을 수 없어요. 학생 이름을 정확히 입력해 주세요.';
+
   var $ = function (id) { return document.getElementById(id); };
-  var qEl = $('q'), rosterEl = $('roster'), noHitEl = $('noHit');
+  var qEl = $('q'), goBtn = $('goBtn'), qmsg = $('qmsg');
   var respCard = $('respCard'), rName = $('rName'), rCls = $('rCls'), rBadge = $('rBadge'), rMod = $('rMod');
   var noteEl = $('note'), saveBtn = $('saveBtn'), pmsg = $('pmsg');
   var authEl = $('auth'), pinEl = $('pin'), pmsg2 = $('pmsg2');
   var adminBtn = $('adminBtn'), adminView = $('adminView'), parentView = $('parentView');
   var sumEl = $('sum'), alistEl = $('alist'), sheetLink = $('sheetLink'), amsg = $('amsg');
 
-  var roster = [];       // [{grade, ban, name}]
   var selected = null;   // {grade, ban, name}
-  var picked = '';       // '참석' | '불참' 선택 상태
+  var picked = '';       // '참석' | '불참'
   var pin = '';
   var busy = false;
+  var looking = false;
 
   /* ---------------- 공통 ---------------- */
 
@@ -326,78 +310,58 @@
     catch (e) { throw new Error('서버 응답을 읽지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
   }
 
-  /* ---------------- 명단 ---------------- */
-
-  function loadConfig() {
-    callApiGet({ action: 'config' })
-      .then(function (r) {
-        if (r && r.ok && r.config) {
-          roster = r.config.roster || [];
-          if (r.config.sheetUrl) sheetLink.href = r.config.sheetUrl;
-          drawRoster(qEl.value);
-        }
-      })
-      .catch(function () { /* 화면은 그대로, 선택 시 다시 시도 */ });
-  }
-
-  function drawRoster(filter) {
-    var f = (filter || '').replace(/\s+/g, '');
-    rosterEl.innerHTML = '';
-    var shown = 0;
-    roster.forEach(function (s) {
-      if (f && labelOf(s).replace(/\s+/g, '').indexOf(f) === -1) return;
-      shown++;
-      var b = el('button', 'chip');
-      b.type = 'button';
-      b.setAttribute('data-name', s.name);
-      if (selected && selected.name === s.name && selected.ban === s.ban) b.className += ' sel';
-      b.appendChild(el('span', 'nm', s.name));
-      b.appendChild(el('span', 'cls', s.grade + ' ' + s.ban));
-      b.addEventListener('click', function () { select(s); });
-      rosterEl.appendChild(b);
-    });
-    noHitEl.hidden = shown !== 0 || !f;
-  }
-
   /* ---------------- 조회 ---------------- */
 
-  function select(s) {
-    selected = { grade: s.grade, ban: s.ban, name: s.name };
+  function hideResult() {
+    respCard.hidden = true;
+    selected = null;
     picked = '';
-    noteEl.value = '';
-    drawRoster(qEl.value);
-    respCard.hidden = false;
-    rName.textContent = s.name;
-    rCls.textContent = s.grade + ' ' + s.ban;
-    rBadge.className = 'badge 미응답';
-    rBadge.textContent = '확인 중';
-    rMod.textContent = '';
-    setPicked('');
-    saveBtn.textContent = '저장하기';
-    saveBtn.disabled = true;
     say(pmsg, '', '');
-    respCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    lookup(selected);
   }
 
-  function lookup(s) {
-    callApiGet({ action: 'lookup', name: s.name, grade: s.grade, ban: s.ban })
+  function doLookup() {
+    if (looking) return;
+    var name = (qEl.value || '').replace(/\s+/g, '');
+    if (!name) {
+      hideResult();
+      say(qmsg, '학생 이름을 입력해 주세요.', 'err');
+      qEl.focus();
+      return;
+    }
+    looking = true;
+    goBtn.disabled = true;
+    goBtn.textContent = '조회 중';
+    say(qmsg, '조회 중이에요...', 'busy');
+
+    callApiGet({ action: 'lookup', name: name })
       .then(function (r) {
+        looking = false;
+        goBtn.disabled = false;
+        goBtn.textContent = '조회';
         if (r && r.ok && r.item) {
-          render(r.item);
+          say(qmsg, '', '');
+          showResult(r.item);
         } else {
-          say(pmsg, (r && r.msg) || '학생 정보를 불러오지 못했어요.', 'err');
-          rBadge.textContent = '미응답';
-          rBadge.className = 'badge 미응답';
-          saveBtn.disabled = false;
+          hideResult();
+          say(qmsg, (r && r.msg) || NOT_FOUND, 'err');
         }
       })
       .catch(function (err) {
-        say(pmsg, err.message, 'err');
-        rBadge.textContent = '미응답';
-        rBadge.className = 'badge 미응답';
-        saveBtn.disabled = false;
+        looking = false;
+        goBtn.disabled = false;
+        goBtn.textContent = '조회';
+        hideResult();
+        say(qmsg, err.message, 'err');
       });
+  }
+
+  function showResult(it) {
+    selected = { grade: it.grade, ban: it.ban, name: it.name };
+    respCard.hidden = false;
+    rName.textContent = it.name;
+    rCls.textContent = it.grade + ' ' + it.ban;
+    render(it);
+    respCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function render(it) {
@@ -408,7 +372,9 @@
       : '아직 응답하지 않았어요.';
     noteEl.value = it.note || '';
     setPicked('');
-    saveBtn.textContent = it.status === '미응답' ? '저장하기' : '수정 저장';
+    var done = it.status === '참석' || it.status === '불참';
+    saveBtn.textContent = done ? '수정 저장' : '저장';
+    saveBtn.className = 'save' + (done ? ' edit' : '');
     saveBtn.disabled = false;
   }
 
@@ -431,11 +397,20 @@
     }
   })();
 
+  goBtn.addEventListener('click', doLookup);
+  qEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      doLookup();
+      qEl.blur();
+    }
+  });
+
   /* ---------------- 저장 ---------------- */
 
   saveBtn.addEventListener('click', function () {
     if (busy) return;
-    if (!selected) { say(pmsg, '학생을 먼저 선택해 주세요.', 'err'); return; }
+    if (!selected) { say(pmsg, '학생 이름을 먼저 입력하고 조회해 주세요.', 'err'); return; }
     if (picked !== '참석' && picked !== '불참') {
       say(pmsg, '참석 또는 불참을 먼저 선택해 주세요.', 'err');
       return;
@@ -533,7 +508,14 @@
     say(amsg, '', '');
     say(pmsg, '', '');
     // 관리자 화면에서 바꾼 내용이 학부모 화면에도 바로 반영되도록 현재 학생을 다시 조회합니다.
-    if (selected) lookup(selected);
+    if (selected) {
+      var cur = selected;
+      callApiGet({ action: 'lookup', name: cur.name })
+        .then(function (r) {
+          if (r && r.ok && r.item) render(r.item);
+        })
+        .catch(function () {});
+    }
   }
   $('closeAdmin').addEventListener('click', leaveAdmin);
 
@@ -603,22 +585,8 @@
     }).catch(function () {});
   }
 
-  /* ---------------- 검색 ---------------- */
-
-  qEl.addEventListener('input', function () {
-    drawRoster(qEl.value);
-  });
-  qEl.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || e.isComposing) return;
-    var f = qEl.value.replace(/\s+/g, '');
-    if (!f) return;
-    var hit = roster.filter(function (s) { return labelOf(s).replace(/\s+/g, '').indexOf(f) !== -1; });
-    if (hit.length === 1) { select(hit[0]); qEl.blur(); }
-  });
-
   /* ---------------- 시작 ---------------- */
-  drawRoster('');
-  loadConfig();
+  hideResult();
 })();
 </script>
 </body>
