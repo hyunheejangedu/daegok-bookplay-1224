@@ -73,7 +73,6 @@
   /* ---------- 응답 ---------- */
   .who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
   .who .name{font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .who .cls{font-size:12.5px;color:var(--sub)}
   .statline{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13.5px;color:var(--sub);flex-wrap:wrap}
   .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700}
   .badge.참석{background:var(--green-bg);color:var(--green)}
@@ -185,7 +184,6 @@
       <h2>2. 참석 여부</h2>
       <div class="who">
         <span class="name" id="rName">-</span>
-        <span class="cls" id="rCls"></span>
       </div>
       <div class="statline">
         <span>현재 응답</span>
@@ -198,7 +196,7 @@
         <button type="button" class="choice" data-v="불참" aria-pressed="false">불참</button>
       </div>
 
-      <label class="lbl" for="note">비고 (선택) — 예: 하교 후 12:40에 바로 참석</label>
+      <label class="lbl" for="note">비고 (선택)</label>
       <textarea id="note" rows="2" maxlength="200" placeholder="담당자에게 미리 알릴 내용이 있으면 적어 주세요."></textarea>
 
       <button type="button" class="save" id="saveBtn">저장</button>
@@ -249,7 +247,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var qEl = $('q'), goBtn = $('goBtn'), qmsg = $('qmsg');
-  var respCard = $('respCard'), rName = $('rName'), rCls = $('rCls'), rBadge = $('rBadge'), rMod = $('rMod');
+  var respCard = $('respCard'), rName = $('rName'), rBadge = $('rBadge'), rMod = $('rMod');
   var noteEl = $('note'), saveBtn = $('saveBtn'), pmsg = $('pmsg');
   var authEl = $('auth'), pinEl = $('pin'), pmsg2 = $('pmsg2');
   var adminBtn = $('adminBtn'), adminView = $('adminView'), parentView = $('parentView');
@@ -274,8 +272,6 @@
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
-
-  function labelOf(s) { return s.grade + ' ' + s.ban + ' ' + s.name; }
 
   function callApi(payload) {
     return fetch(API, {
@@ -359,7 +355,6 @@
     selected = { grade: it.grade, ban: it.ban, name: it.name };
     respCard.hidden = false;
     rName.textContent = it.name;
-    rCls.textContent = it.grade + ' ' + it.ban;
     render(it);
     respCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -429,7 +424,7 @@
       busy = false;
       if (r && r.ok && r.item) {
         render(r.item);
-        say(pmsg, '저장했어요. ' + labelOf(r.item) + ' · ' + r.item.status +
+        say(pmsg, '저장했어요. ' + r.item.name + ' · ' + r.item.status +
           (r.item.modified ? ' (' + r.item.modified + ')' : ''), 'ok');
         refreshAdminQuiet();
       } else {
