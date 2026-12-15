@@ -420,6 +420,17 @@
     }
   }
 
+  // 참석 / 불참 선택 버튼
+  (function () {
+    var btns = document.querySelectorAll('.choice');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        setPicked(this.getAttribute('data-v'));
+        say(pmsg, '', '');
+      });
+    }
+  })();
+
   /* ---------------- 저장 ---------------- */
 
   saveBtn.addEventListener('click', function () {
